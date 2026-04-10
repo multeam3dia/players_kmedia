@@ -1,0 +1,10 @@
+{
+    "name": "[COLORgold]L[/COLOR][COLORsilver]astShip_[COLORred]Reborn[/COLOR]",
+	"plugin"            : "plugin.video.lastship.reborn",
+    "priority"          : 9,
+    "is_resolvable"     : "true",
+
+    "play_movie"        : "plugin://plugin.video.lastship.reborn/?action=playExtern&title={title}&originaltitle={originaltitle}&year={year}&imdbnumber={imdb}&season=0&episode=0&poster={poster}&fanart={fanart}&plot={plot}&de_plot={plot}&plotoutline={plot}&fallbackplot={plot}&runtime={runtime}",
+
+    "play_episode"		: "plugin://plugin.video.lastship.reborn/?action=playExtern&title={clearname_url}&tvshowtitle={showname_url}&year={year}&imdbnumber={imdb}&season={season}&episode={episode}&poster={poster_url}&fanart={fanart_url}&plot={plot_url}&de_plot={plot_url}&plotoutline={plot_url}&fallbackplot={plot_url}&runtime={runtime}"
+}

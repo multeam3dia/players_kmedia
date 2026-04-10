@@ -1,0 +1,34 @@
+{
+    "name": "KOOL",
+    "plugin": "plugin.video.vodkool",
+    "priority": 100,
+    "is_resolvable": "true",
+    "assert": {
+        "play_movie": ["title"],
+        "play_episode": ["showname", "season", "episode"],
+        "search_movie": ["title"],
+        "search_episode": ["showname"]
+    },
+    "play_movie": [
+        "plugin://plugin.video.vodkool/?action=suchen",
+        {"keyboard": "{title}"},
+        {"label": "(?i).*{title}.*", "file": ".*action=hoster.*"},
+        {"position": "1"}
+    ],
+    "play_episode": [
+        "plugin://plugin.video.vodkool/?action=suchen",
+        {"keyboard": "{showname}"},
+        {"label": "(?i).*{showname}.*", "file": ".*action=staffeln.*"},
+        {"label": "(?i)^Staffel {season}$"},
+        {"label": "(?i)^Episode {episode}\\b.*", "file": ".*action=hoster.*"},
+        {"position": "1"}
+    ],
+    "search_movie": [
+        "plugin://plugin.video.vodkool/?action=suchen",
+        {"keyboard": "{title}"}
+    ],
+    "search_episode": [
+        "plugin://plugin.video.vodkool/?action=suchen",
+        {"keyboard": "{showname}"}
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "name": "[COLORgoldenrod]MegaKino 2.0.3[/COLOR]",
+    "plugin": "plugin.video.megakino",
+    "priority": 560,
+    "language": "de",
+    "is_resolvable": "true",
+    "assert": {
+        "play_movie": [
+            "title"
+        ],
+        "play_episode": [
+            "showname",
+            "season",
+            "episode"
+        ],
+        "search_movie": [
+            "title"
+        ],
+        "search_episode": [
+            "showname"
+        ]
+    },
+    "play_movie": [
+        "plugin://plugin.video.megakino/?mode=show_search",
+        {
+            "keyboard": "{title}"
+        },
+        {
+            "label": "(?i)^(\\[.*\\])?.*{title}.*(\\(.*{year}.*\\))?.*(\\[.*\\])?$",
+            "file": "plugin://plugin\\.video\\.megakino/\\?mode=show_hosters.*"
+        },
+        {
+            "position": "1"
+        }
+    ],
+    "play_episode": [
+        "plugin://plugin.video.megakino/?mode=show_search",
+        {
+            "keyboard": "{showname}"
+        },
+        {
+            "label": "(?i)^(\\[.*\\])?.*{showname}.*(\\[.*\\])?$",
+            "file": "plugin://plugin\\.video\\.megakino/\\?mode=show_episodes.*"
+        },
+        {
+            "label": "(?i).*(S0?{season}E0?{episode}|0?{season}x0?{episode}|Staffel\\s*0?{season}.*(Folge|Episode)\\s*0?{episode}|{season}\\.\\s*Staffel.*(Folge|Episode)\\s*0?{episode}|(Folge|Episode)\\s*0?{episode}).*",
+            "file": "plugin://plugin\\.video\\.megakino/\\?mode=show_hosters.*"
+        },
+        {
+            "position": "1"
+        }
+    ],
+    "search_movie": [
+        "plugin://plugin.video.megakino/?mode=show_search",
+        {
+            "keyboard": "{title}"
+        }
+    ],
+    "search_episode": [
+        "plugin://plugin.video.megakino/?mode=show_search",
+        {
+            "keyboard": "{showname}"
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "name": "STREAMS",
+    "plugin": "plugin.video.streams",
+    "priority": 100,
+    "is_resolvable": "true",
+
+    "assert": {
+        "search_movie": ["title"],
+        "search_episode": ["showname"]
+    },
+
+    "search_movie": [
+        "plugin://plugin.video.streams/?action=globalSearch&{title_url}",
+        {
+            "keyboard": "{title}"
+        },
+        {
+            "dialog": "true"
+        }
+    ],
+
+    "search_episode": [
+        "plugin://plugin.video.streams/?action=globalSearch&{showname_url}",
+        {
+            "keyboard": "{showname}"
+        },
+        {
+            "dialog": "true"
+        }
+    ]
+}
